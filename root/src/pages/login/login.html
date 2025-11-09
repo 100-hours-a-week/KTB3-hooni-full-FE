@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>아무 말 대잔치 – 로그인</title>
+    <!-- 화면 전체 스타일 -->
+    <link rel="stylesheet" href="login.css" />
+    <link rel="stylesheet" href="../common/header/header.css" />
+</head>
+<body>
+<!-- 상단 브랜드/타이틀 영역 -->
+<div
+        data-header-component
+        data-header-src="../common/header/header.html"
+        data-header-title="아무 말 대잔치"
+        data-header-back="false"
+        data-header-profile="false"
+></div>
+
+<!-- 중앙 로그인 카드 레이아웃 -->
+<main class="center" role="main">
+    <section class="card login-card" aria-labelledby="login-title">
+        <!-- 카드 타이틀: '로그인' -->
+        <h2 id="login-title" class="card-title">로그인</h2>
+
+        <!-- 로그인 폼: 이메일/비밀번호 입력 + 버튼들 -->
+        <form id="login-form" class="form" novalidate>
+            <!-- 이메일 입력 영역 -->
+            <div class="field">
+                <label for="email" class="label">이메일</label>
+                <input
+                        id="email"
+                        name="email"
+                        type="email"
+                        class="input"
+                        placeholder="이메일을 입력하세요"
+                        autocomplete="username"
+                        required
+                />
+                <p id="email-helper" class="login-error" aria-live="polite"></p>
+            </div>
+
+            <!-- 비밀번호 입력 영역 -->
+            <div class="field">
+                <label for="password" class="label">비밀번호</label>
+                <input
+                        id="password"
+                        name="password"
+                        type="password"
+                        class="input"
+                        placeholder="비밀번호를 입력하세요"
+                        autocomplete="current-password"
+                        required
+                />
+                <p id="password-helper" class="login-error" aria-live="polite"></p>
+            </div>
+
+            <!-- 주요 액션 버튼들 -->
+            <button type="submit" class="btn primary" id='login-btn' aria-label="로그인 버튼">로그인</button>
+            <a href="../signup/signup.html" id="signup-btn" class="btn ghost" aria-label="회원가입 버튼">회원가입</a>
+        </form>
+    </section>
+</main>
+
+<!-- 동작/이벤트 스크립트 -->
+<script type="module" src="../common/header/header.js"></script>
+<script type="module" src="login.js"></script>
+</body>
+</html>
