@@ -1,0 +1,240 @@
+/* ===== 기본 레이아웃 ===== */
+:root {
+    --bg: #f5f5f7;
+    --card: #ffffff;
+    --muted: #6b7280;
+    --text: #111827;
+    --primary: #ACA0EB; /* 기본 (설계서: ACA0EB) */
+    --primary-hover: #7F6AEE; /* 호버 시 (설계서: 7F6AEE) */
+    --shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+    --radius: 16px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Noto Sans KR, Apple SD Gothic Neo, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, sans-serif;
+}
+
+.app-header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 140px;
+    padding: 28px 16px 20px; /* 좌측 여백으로 '좌측 끝'에서 떨어뜨림 */
+    background: #f6f7f9;
+    border-bottom: 1px solid #cfd3da;
+}
+
+.app-header::before {
+    content: "";
+}
+
+.app-title {
+    margin: 0;
+    justify-self: center;
+    font-size: 32px;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    text-align: center;
+}
+
+.avatar {
+    position: relative;
+    right: 24px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #e5e7eb
+}
+
+/* ===== 페이지 헤더 ===== */
+.page {
+    max-width: 600px;
+    margin: 24px auto 80px;
+    padding: 0 16px;
+}
+
+.headline {
+    position: relative;
+    padding: 8px 0 10px;
+    text-align: center;
+}
+
+.hello {
+    margin: 0 0 2px 0;
+    color: var(--muted);
+    font-size: 18px;
+}
+
+.board-title {
+    margin: 0 0 16px 0;
+    font-size: 24px;
+    font-weight: 600;
+}
+.board-title strong {
+    font-weight: 800;
+}
+
+/* 게시글 작성 버튼: 기본 ACA0EB, 호버 7F6AEE, 언호버 시 되돌림(전환효과 포함) */
+.btn-create {
+    position: relative;
+    right: 0;
+    top: 0;
+    padding: 7px 16px;
+    border: 0;
+    border-radius: 30px;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: background .15s ease-in-out, transform .05s ease-in-out;
+    float: right;
+}
+
+.btn-create:hover {
+    background: var(--primary-hover);
+}
+
+.btn-create:active {
+    transform: translateY(1px);
+}
+
+/* ===== 게시글 카드 리스트 ===== */
+/* 게시글 리스트 전체 영역 */
+.post-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px; /* 게시글 간 간격 */
+    width: 600px;
+    padding-top: 20px;
+}
+
+/* 각 게시글 카드 */
+.post {
+    background-color: #fff;
+    border-radius: 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    padding: 24px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* hover 시 약간 뜨는 효과 */
+.post:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+/* 제목 */
+.post h2 {
+    margin: 0 0 12px 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: #111;
+}
+
+/* 상단 메타 정보 (좋아요/댓글/조회수 + 날짜) */
+.meta {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    font-size: 14px;
+    color: #333;
+    position: relative;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+}
+
+.meta::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: -28px;  /* padding만큼 왼쪽으로 확장 */
+    right: -28px; /* padding만큼 오른쪽으로 확장 */
+    height: 1px;
+    background-color: #e0e0e0;
+}
+
+/* 왼쪽 좋아요/댓글/조회수 그룹 */
+.stats {
+    flex: 1;
+    display: flex;
+    gap: 14px; /* 요소 간 간격 */
+}
+
+.stats span {
+    white-space: nowrap;
+}
+
+.stats .count {
+    display: inline-block;
+    min-width: 2ch; /* 숫자가 바뀌어도 폭이 안정적으로 유지됨 */
+    text-align: right;
+    font-variant-numeric: tabular-nums; /* 숫자 폭 균등 */
+}
+
+/* 날짜는 오른쪽 끝 */
+.date {
+    color: #000;
+    margin-right: auto;
+}
+
+/* 작성자 영역 */
+.writer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+/* 프로필 아바타 */
+.writer .avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background-color: #d3d3d3;
+    flex-shrink: 0;
+    position: relative;
+    left: 3px;
+}
+
+/* 작성자 이름 */
+.writer span {
+    font-weight: 600;
+    color: #222;
+    font-size: 15px;
+}
+
+/* 스켈레톤(옵션) */
+.skeleton {
+    animation: shimmer 1.2s infinite linear;
+    background: linear-gradient(90deg, #eee 25%, #f7f7f7 37%, #eee 63%);
+    background-size: 400% 100%
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: 100% 0
+    }
+    100% {
+        background-position: -100% 0
+    }
+}
+
+/* 인피니티 스크롤 센티넬 */
+.sentinel {
+    height: 1px;
+    width: 100%;
+    background: transparent;
+}
