@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>게시글 상세보기</title>
+    <link rel="stylesheet" href="postDetail.css">
+    <link rel="stylesheet" href="../common/modal/modal.css">
+    <link rel="stylesheet" href="../common/header/header.css"/>
+</head>
+<body>
+<div
+        data-header-component
+        data-header-src="../common/header/header.html"
+        data-header-title="아무 말 대잔치"
+        data-header-back="true"
+        data-header-profile="true"
+></div>
+
+<main class="post-container">
+    <section class="post-header">
+        <div class="post-header-top">
+            <h1 class="post-title">제목 1</h1>
+            <div class="post-actions">
+                <button class="btn-edit">수정</button>
+                <button class="btn-delete">삭제</button>
+            </div>
+        </div>
+        <div class="post-meta">
+            <div class="author-avatar" aria-hidden="true"></div>
+            <span class="writer">더미 작성자 1</span>
+            <span class="date">2021-01-01 00:00:00</span>
+        </div>
+    </section>
+
+    <section class="post-image">
+        <div class="image-box">이미지 영역</div>
+    </section>
+
+    <section class="post-content">
+        <p>
+            무얼 얘기할까요? 아무말이지만, 삶은 항상...
+        </p>
+    </section>
+
+    <section class="post-stats" aria-label="게시글 통계">
+        <div class="stat-box">
+            <span class="stat-count" id="likeCount">123</span>
+            <span class="stat-label">좋아요수</span>
+        </div>
+        <div class="stat-box">
+            <span class="stat-count" id="viewCount">123</span>
+            <span class="stat-label">조회수</span>
+        </div>
+        <div class="stat-box">
+            <span class="stat-count" id="commentCount">123</span>
+            <span class="stat-label">댓글</span>
+        </div>
+    </section>
+
+    <div class="post-divider" aria-hidden="true"></div>
+
+    <section class="comment-input">
+        <div class="input-box">
+            <textarea placeholder="댓글을 남겨주세요"></textarea>
+            <div class="input-actions">
+                <button class="btn-comment">댓글 등록</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="comment-list-container">
+        <div id="commentList" class="comment-list" aria-label="댓글 목록" aria-live="polite" role="list"></div>
+
+        <template id="comment-item-template">
+            <article class="comment-item" role="listitem" data-comment-id="">
+                <div class="comment-head">
+                    <div class="comment-writer">
+                        <div class="writer-avatar" aria-hidden="true"></div>
+                        <div class="writer-info">
+                            <span class="writerName"></span>
+                            <time class="date" datetime=""></time>
+                        </div>
+                    </div>
+                    <div class="comment-actions">
+                        <button type="button" class="btn-edit">수정</button>
+                        <button type="button" class="btn-delete">삭제</button>
+                    </div>
+                </div>
+                <div class="comment-content"></div>
+            </article>
+        </template>
+    </section>
+</main>
+
+<div
+        class="modal-backdrop is-hidden"
+        data-modal
+        data-modal-title="게시글을 삭제하시겠습니까?"
+        data-modal-description="삭제한 게시글은 복구할 수 없습니다."
+        data-modal-cancel-label="취소"
+        data-modal-confirm-label="삭제"
+        data-modal-action="delete-post"
+        data-modal-auto-open="false"
+>
+    <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDescription">
+        <p id="modalTitle" class="modal-title"></p>
+        <p id="modalDescription" class="modal-description"></p>
+        <div class="modal-actions">
+            <button type="button" class="modal-btn modal-btn--ghost" data-modal-cancel></button>
+            <button type="button" class="modal-btn modal-btn--primary" data-modal-confirm></button>
+        </div>
+    </section>
+</div>
+
+<script type="module" src="../common/header/header.js"></script>
+<script type="module" src="postDetail.js"></script>
+<script type="module" src="commentDetail.js"></script>
+<script type="module" src="../common/modal/modal.js"></script>
+</body>
+</html>
