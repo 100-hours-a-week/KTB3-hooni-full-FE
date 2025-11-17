@@ -1,0 +1,183 @@
+body {
+    margin: 0;
+    font-family: 'Noto Sans KR', sans-serif;
+    background-color: #f8f8f8;
+    color: #1f2933;
+}
+
+.app-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 140px;
+    padding: 28px 16px;
+    background: #f6f7f9;
+    border-bottom: 1px solid #cfd3da;
+}
+
+#backBtn {
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: transparent;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+#backBtn:focus-visible {
+    outline: 2px solid #7F6AEE;
+    outline-offset: 2px;
+    border-radius: 6px;
+}
+
+.app-title {
+    margin: 0;
+    font-size: 32px;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+}
+
+.avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #e5e7eb;
+}
+
+.update-container {
+    width: calc(100% - 48px);
+    max-width: 640px;
+    margin: 32px auto;
+    padding: 40px 32px 48px;
+}
+
+.page-title {
+    margin: 0 0 32px;
+    text-align: center;
+    font-size: 28px;
+    font-weight: 600;
+}
+
+.update-form {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.form-group label {
+    font-size: 16px;
+    font-weight: 500;
+    color: #111827;
+}
+
+.update-form input[type="text"],
+.update-form textarea {
+    width: 100%;
+    border: 1px solid #d1d5db;
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 15px;
+    background: #fdfdfd;
+    box-sizing: border-box;
+}
+
+.update-form textarea {
+    min-height: 220px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.update-form input[type="text"]:focus,
+.update-form textarea:focus {
+    outline: none;
+    border-color: #7F6AEE;
+    box-shadow: 0 0 0 3px rgba(127, 106, 238, 0.15);
+}
+
+.image-group .label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.helper-text {
+    font-size: 13px;
+    color: #9CA3AF;
+}
+
+.file-field {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.file-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 96px;
+    height: 40px;
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+    background: #f9fafb;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.file-field input[type="file"] {
+    display: none;
+}
+
+.file-name {
+    font-size: 14px;
+    color: #6B7280;
+}
+
+.image-preview {
+    margin-top: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 12px;
+    padding: 12px;
+    background: #fefefe;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 180px;
+}
+
+.image-preview img {
+    max-width: 100%;
+    max-height: 320px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.submit-btn {
+    margin-top: 8px auto 0;
+    padding: 16px;
+    width: 500px;
+    align-self: center;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(90deg, #8864FF 0%, #613BEA 100%);
+    color: #fff;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(97, 59, 234, 0.35);
+}
+
+.submit-btn:focus-visible {
+    outline: 3px solid rgba(97, 59, 234, 0.35);
+    outline-offset: 2px;
+}
