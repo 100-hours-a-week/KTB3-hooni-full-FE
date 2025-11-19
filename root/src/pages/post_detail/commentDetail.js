@@ -1,4 +1,5 @@
 import { createComment, fetchComments, updateComment } from '../api/comment.js';
+import { fetchImageBlob } from '../common/image/imageGetter.js';
 import { withAuthToken } from '../common/token/authToken.js';
 
 const commentInputSection = document.querySelector('.comment-input');
@@ -28,6 +29,53 @@ function getPostIdFromQuery() {
   return params.get('postId');
 }
 
+export async function loadComments(postIdParam, cursor = 0, options = {}) {
+  const { append = false, reset = false } = options;
+  if (!commentList || !commentTemplate) return;
+  const postId = postIdParam ?? getPostIdFromQuery();
+  if (!postId) return;
+
+  if (shouldReset(postId, append, cursor, reset)) {
+    resetCommentList(postId);
+  }
+
+  if (commentPagingState.isLoading) return;
+  if (!commentPagingState.hasNext && append) return;
+
+  let cursorToUse = cursor;
+  if (append) {
+    if (cursorToUse === undefined || cursorToUse === null || cursorToUse === '') {
+      cursorToUse = getLastRenderedCommentId();
+    }
+    if (cursorToUse === undefined || cursorToUse === null || cursorToUse === '') {
+      cursorToUse = commentPagingState.nextCursor;
+    }
+    if (cursorToUse === undefined || cursorToUse === null || cursorToUse === '') {
+      return;
+    }
+  }
+
+  commentList.setAttribute('aria-busy', 'true');
+  commentPagingState.isLoading = true;
+  try {
+    const { details, paging } = await fetchComments(
+        postId,
+        cursorToUse ?? 0,
+        withAuthToken(),
+    );
+    renderComments(details, { append });
+    commentPagingState.postId = postId;
+    commentPagingState.nextCursor = paging.nextCursor ?? null;
+    commentPagingState.hasNext = Boolean(paging.hasNext);
+    commentPagingState.initialized = true;
+  } catch (err) {
+    console.error('댓글 목록을 불러오지 못했습니다.', err);
+  } finally {
+    commentList.removeAttribute('aria-busy');
+    commentPagingState.isLoading = false;
+  }
+}
+
 function renderComment(detail) {
   if (!commentTemplate) return null;
   const node = commentTemplate.content.firstElementChild.cloneNode(true);
@@ -39,6 +87,8 @@ function renderComment(detail) {
   dateNode.textContent = dateValue;
   node.querySelector('.comment-content').textContent = detail.content ?? '';
   setCommentActionVisibility(node, !!(detail.writerId == localStorage.getItem('userId')));
+  const avatarEl = node.querySelector('.writer-avatar');
+  setCommentAvatar(avatarEl, detail);
   return node;
 }
 
@@ -99,53 +149,6 @@ function shouldReset(postId, append, cursor, resetFlag) {
   if (postId !== commentPagingState.postId) return true;
   if (!append && cursor === 0) return true;
   return false;
-}
-
-export async function loadComments(postIdParam, cursor = 0, options = {}) {
-  const { append = false, reset = false } = options;
-  if (!commentList || !commentTemplate) return;
-  const postId = postIdParam ?? getPostIdFromQuery();
-  if (!postId) return;
-
-  if (shouldReset(postId, append, cursor, reset)) {
-    resetCommentList(postId);
-  }
-
-  if (commentPagingState.isLoading) return;
-  if (!commentPagingState.hasNext && append) return;
-
-  let cursorToUse = cursor;
-  if (append) {
-    if (cursorToUse === undefined || cursorToUse === null || cursorToUse === '') {
-      cursorToUse = getLastRenderedCommentId();
-    }
-    if (cursorToUse === undefined || cursorToUse === null || cursorToUse === '') {
-      cursorToUse = commentPagingState.nextCursor;
-    }
-    if (cursorToUse === undefined || cursorToUse === null || cursorToUse === '') {
-      return;
-    }
-  }
-
-  commentList.setAttribute('aria-busy', 'true');
-  commentPagingState.isLoading = true;
-  try {
-    const { details, paging } = await fetchComments(
-      postId,
-      cursorToUse ?? 0,
-      withAuthToken(),
-    );
-    renderComments(details, { append });
-    commentPagingState.postId = postId;
-    commentPagingState.nextCursor = paging.nextCursor ?? null;
-    commentPagingState.hasNext = Boolean(paging.hasNext);
-    commentPagingState.initialized = true;
-  } catch (err) {
-    console.error('댓글 목록을 불러오지 못했습니다.', err);
-  } finally {
-    commentList.removeAttribute('aria-busy');
-    commentPagingState.isLoading = false;
-  }
 }
 
 function handleCommentScroll() {
@@ -259,4 +262,16 @@ if (commentList) {
     if (!commentItem) return;
     activateCommentEdit(commentItem);
   });
+}
+
+async function setCommentAvatar(avatarEl, detail) {
+  if (!avatarEl || !detail) return;
+  avatarEl.style.backgroundImage = '';
+
+  const { blob } = await fetchImageBlob(detail.writerProfileImage);
+  const profileImage = URL.createObjectURL(blob);
+
+  avatarEl.style.backgroundImage = `url(${profileImage})`;
+  avatarEl.style.backgroundSize = 'cover';
+  avatarEl.style.backgroundPosition = 'center';
 }
