@@ -6,7 +6,7 @@
     <link rel="stylesheet" href="signup.css">
     <link rel="stylesheet" href="../common/header/header.css" />
 </head>
-<body>
+<body class="signup-page">
 <div
         data-header-component
         data-header-src="../common/header/header.html"
@@ -15,11 +15,10 @@
         data-header-profile="false"
 ></div>
 
-<main class="container" role="main">
-    <section class="card" aria-labelledby="signupTitle">
+<main class="signup-wrapper" role="main">
+    <section class="signup-card" aria-labelledby="signupTitle">
         <h2 id="signupTitle" class="card-title">회원가입</h2>
 
-        <!-- 프로필 사진 -->
         <div class="field-group avatar-group">
             <label class="field-label">프로필 사진</label>
             <p id="avatar-help" class="avatar-error" aria-live="polite"></p>
@@ -31,29 +30,25 @@
             </div>
         </div>
 
-        <form id="signupForm" novalidate="">
-            <!-- 이메일 -->
+        <form id="signupForm" class="signup-form" novalidate="">
             <div class="field-group">
                 <label for="email" class="field-label">이메일<span aria-hidden="true" class="required">*</span></label>
                 <input id="email" name="email" class="text-input" type="email" placeholder="이메일을 입력하세요" autocomplete="email" required="">
                 <p id="email-help" class="helper" aria-live="polite"></p>
             </div>
 
-            <!-- 비밀번호 -->
             <div class="field-group">
                 <label for="password" class="field-label">비밀번호<span aria-hidden="true" class="required">*</span></label>
                 <input id="password" name="password" class="text-input" type="password" placeholder="비밀번호를 입력하세요" autocomplete="new-password" required="">
                 <p id="password-help" class="helper" aria-live="polite"></p>
             </div>
 
-            <!-- 비밀번호 확인 -->
             <div class="field-group">
                 <label for="passwordConfirm" class="field-label">비밀번호 확인<span aria-hidden="true" class="required">*</span></label>
                 <input id="passwordConfirm" name="passwordConfirm" class="text-input" type="password" placeholder="비밀번호를 한번 더 입력하세요" autocomplete="new-password" required="">
                 <p id="passwordConfirm-help" class="helper" aria-live="polite"></p>
             </div>
 
-            <!-- 닉네임 -->
             <div class="field-group">
                 <label for="nickname" class="field-label">닉네임<span aria-hidden="true" class="required">*</span></label>
                 <input id="nickname" name="nickname" class="text-input" type="text" placeholder="닉네임을 입력하세요" maxlength="20" autocomplete="nickname" required="">
