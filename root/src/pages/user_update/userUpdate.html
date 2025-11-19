@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="../common/modal/modal.css">
     <link rel="stylesheet" href="../common/header/header.css"/>
 </head>
-<body>
+<body class="account-page">
 <div
         data-header-component
         data-header-src="../common/header/header.html"
@@ -16,9 +16,16 @@
         data-header-profile="true"
 ></div>
 
-<main class="user-update-page">
-    <section class="card">
-        <h2 class="page-title">회원정보수정</h2>
+<main class="account-wrapper">
+    <section class="account-hero" aria-label="프로필 수정 안내">
+        <p class="hero-badge">프로필 관리</p>
+        <h1 class="hero-title">나만의 테니스 프로필을 완성하세요</h1>
+        <p class="hero-description">
+            프로필 사진과 닉네임을 통해 본인을 소개해보세요. 원하는 매칭을 찾을 때 더 많은 사람이 당신을 기억합니다.
+        </p>
+    </section>
+    <section class="profile-card">
+        <h2 class="page-title">회원정보 수정</h2>
 
         <div class="profile-photo">
             <div class="photo-frame" id="photoPreview" aria-label="프로필 사진"></div>
@@ -29,17 +36,20 @@
         <form class="info-form" aria-label="회원정보 수정">
             <div class="form-group">
                 <label>이메일</label>
-                <p class="static-field" id="emailField"></p>
+                <p class="static-field emailField" id="emailField"></p>
             </div>
 
             <div class="form-group">
-                <label for="nicknameInput">닉네임</label>
-                <input type="text" id="nicknameInput" placeholder="닉네임을 입력해주세요">
-                <span class="helper-text">* helper text</span>
+                <div class="label-row">
+                    <label for="nicknameInput">닉네임</label>
+                    <span class="label-hint">공백 없이 10자 이내</span>
+                </div>
+                <input type="text" id="nicknameInput" placeholder="매칭에서 사용될 닉네임">
+                <span class="helper-text">공백 없이 10자 이내로 입력해주세요.</span>
             </div>
 
             <div class="button-stack">
-                <button type="submit" class="btn-primary">수정하기</button>
+                <button type="submit" class="btn-primary" disabled>정보 수정하기</button>
                 <button type="button" class="btn-outline">회원 탈퇴</button>
             </div>
         </form>
