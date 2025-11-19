@@ -17,6 +17,7 @@ const passwordConfirmHelper = document.getElementById('passwordConfirm-help')
 
 const nicknameInput = document.getElementById('nickname');
 const nicknameHelper = document.getElementById('nickname-help');
+const goLoginBtn = document.getElementById('goLogin');
 
 const isEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v).trim());
 
@@ -211,6 +212,12 @@ function validateNickname() {
 nicknameInput.addEventListener('blur', () => {
     updateSubmitState();
 })
+
+if (goLoginBtn) {
+    goLoginBtn.addEventListener('click', () => {
+        window.location.assign('../login/login.html');
+    });
+}
 
 signupForm.addEventListener('submit', async (e) => {
     e.preventDefault();
