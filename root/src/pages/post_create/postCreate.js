@@ -3,7 +3,7 @@ import { withAuthToken } from '../common/token/authToken.js';
 
 const imageInput = document.getElementById('imageInput');
 const fileName = document.getElementById('fileName');
-const form = document.querySelector('.update-form');
+const form = document.querySelector('.form-card');
 const titleInput = document.getElementById('titleInput');
 const contentInput = document.getElementById('contentInput');
 const submitBtn = document.querySelector('.submit-btn');
