@@ -6,7 +6,7 @@
     <link rel="stylesheet" href="postUpdate.css">
     <link rel="stylesheet" href="../common/header/header.css"/>
 </head>
-<body>
+<body class="update-page">
 <div
         data-header-component
         data-header-src="../common/header/header.html"
@@ -15,34 +15,37 @@
         data-header-profile="true"
 ></div>
 
-<main class="update-container">
-    <h2 class="page-title">게시글 수정</h2>
-    <form class="update-form" aria-label="게시글 수정 폼">
+<main class="update-wrapper">
+    <form class="form-card" aria-label="게시글 수정 폼">
         <div class="form-group">
-            <label for="titleInput">제목*</label>
-            <input id="titleInput" type="text" placeholder="제목을 입력해주세요">
+            <div class="label-row">
+                <label for="titleInput">제목*</label>
+                <span class="label-hint">모임 날짜나 코트를 강조해보세요</span>
+            </div>
+            <input id="titleInput" type="text" placeholder="어떤 매칭인가요?">
         </div>
 
         <div class="form-group">
             <label for="contentInput">내용*</label>
-            <textarea id="contentInput" rows="8" placeholder="내용을 입력해주세요"></textarea>
+            <textarea id="contentInput" rows="8" placeholder="진행 방식, 실력, 준비물 등을 적어주세요"></textarea>
         </div>
 
         <div class="form-group image-group">
             <div class="label-row">
                 <label for="imageInput">이미지</label>
+                <span class="label-hint">코트 사진이나 포스터를 첨부해보세요</span>
             </div>
             <div class="file-field">
                 <label class="file-button" for="imageInput">파일 선택</label>
                 <input id="imageInput" type="file" accept="image/*">
-                <span class="file-name" id="fileName">기존 파일 명</span>
+                <span class="file-name" id="fileName">첨부된 파일이 없습니다</span>
             </div>
             <div class="image-preview is-hidden" id="imagePreview" aria-live="polite">
                 <img id="imagePreviewImg" alt="선택된 이미지 미리보기">
             </div>
         </div>
 
-        <button type="submit" class="submit-btn">수정하기</button>
+        <button type="submit" class="submit-btn">게시글 수정</button>
     </form>
 </main>
 

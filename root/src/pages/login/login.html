@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="login.css" />
     <link rel="stylesheet" href="../common/header/header.css" />
 </head>
-<body>
+<body class="login-page">
 <!-- 상단 브랜드/타이틀 영역 -->
 <div
         data-header-component
@@ -18,8 +18,16 @@
         data-header-profile="false"
 ></div>
 
-<!-- 중앙 로그인 카드 레이아웃 -->
-<main class="center" role="main">
+<!-- 좌우 분할 레이아웃 -->
+<main class="login-layout" role="main">
+    <!-- 왼쪽: 테니스 컨셉 비주얼 영역 -->
+    <section class="login-visual" aria-hidden="true">
+        <div class="visual-copy">
+            <h1>Play, Connect.<br />Be Friendly.</h1>
+        </div>
+    </section>
+
+    <!-- 오른쪽: 로그인 폼 패널 -->
     <section class="card login-card" aria-labelledby="login-title">
         <!-- 카드 타이틀: '로그인' -->
         <h2 id="login-title" class="card-title">로그인</h2>

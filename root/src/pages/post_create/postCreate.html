@@ -6,7 +6,7 @@
     <link rel="stylesheet" href="../common/header/header.css"/>
     <link rel="stylesheet" href="postCreate.css">
 </head>
-<body>
+<body class="create-page">
 <div
         data-header-component
         data-header-src="../common/header/header.html"
@@ -15,31 +15,42 @@
         data-header-profile="true"
 ></div>
 
-<main class="update-container">
-    <h2 class="page-title">게시글 작성</h2>
-    <form class="update-form" aria-label="게시글 작성 폼">
+<main class="create-wrapper">
+    <section class="create-hero" aria-label="게시글 작성 안내">
+        <p class="hero-badge">테니스 매칭</p>
+        <h1 class="hero-title">새로운 매칭을 등록해보세요</h1>
+        <p class="hero-description">
+            원하는 시간과 코트를 소개하고, 함께 즐길 매칭을 만들어보세요. <br>
+            생생한 정보와 사진을 남겨두면 더 많은 사람이 눈여겨봅니다.
+        </p>
+    </section>
+    <form class="form-card" aria-label="게시글 작성 폼">
         <div class="form-group">
-            <label for="titleInput">제목*</label>
-            <input id="titleInput" type="text" placeholder="제목을 입력해주세요">
+            <div class="label-row">
+                <label for="titleInput">제목*</label>
+                <span class="label-hint">예: 6/20 오전 10시~12시 올림픽공원</span>
+            </div>
+            <input id="titleInput" type="text" placeholder="어떤 매칭인가요?">
         </div>
 
         <div class="form-group">
             <label for="contentInput">내용*</label>
-            <textarea id="contentInput" rows="8" placeholder="내용을 입력해주세요"></textarea>
+            <textarea id="contentInput" rows="8" placeholder="진행 방식, 실력, 준비물 등을 적어주세요"></textarea>
         </div>
 
         <div class="form-group image-group">
             <div class="label-row">
                 <label for="imageInput">이미지</label>
+                <span class="label-hint">코트 사진이나 포스터를 첨부해보세요</span>
             </div>
             <div class="file-field">
                 <label class="file-button" for="imageInput">파일 선택</label>
                 <input id="imageInput" type="file" accept="image/*">
-                <span class="file-name" id="fileName">기존 파일 명</span>
+                <span class="file-name" id="fileName">첨부된 파일이 없습니다</span>
             </div>
         </div>
 
-        <button type="submit" class="submit-btn" disabled>완료</button>
+        <button type="submit" class="submit-btn" disabled>게시글 등록</button>
     </form>
 </main>
 

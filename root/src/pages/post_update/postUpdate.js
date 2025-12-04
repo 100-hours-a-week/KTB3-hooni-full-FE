@@ -1,23 +1,23 @@
 import { fetchPostDetail, updatePost } from '../api/post.js';
 import { withAuthToken } from '../common/token/authToken.js';
-import { getImageObjectUrl } from '../common/image/imageGetter.js';
+import { fetchImageBlob } from '../common/image/imageGetter.js';
 
 const NO_IMAGE_TEXT = '이미지 없음';
 const imageInput = document.getElementById('imageInput');
 const fileName = document.getElementById('fileName');
-const form = document.querySelector('.update-form');
+const form = document.querySelector('.form-card');
 const titleInput = document.getElementById('titleInput');
 const contentInput = document.getElementById('contentInput');
 const imagePreview = document.getElementById('imagePreview');
 const imagePreviewImg = document.getElementById('imagePreviewImg');
 const currentPostId = getPostIdFromQuery();
-const originalImageState = {
-  fileName: NO_IMAGE_TEXT,
-  previewUrl: null,
-  objectUrl: null,
-  existingImageUrl: null,
-  existingImageFile: null,
-};
+
+const imageState = {
+  name: NO_IMAGE_TEXT,
+  blob: null,
+  originalImageName: NO_IMAGE_TEXT,
+  originalImageBlob: null
+}
 
 document.addEventListener('DOMContentLoaded', async () => {
   drawHeader();
@@ -54,7 +54,7 @@ function navigateToPostDetail(postId) {
   window.location.assign(detailUrl.toString());
 }
 
-function fillFormWithPost(post) {
+async function fillFormWithPost(post) {
   if (!post) return;
   if (titleInput) {
     titleInput.value = post.title ?? '';
@@ -62,32 +62,52 @@ function fillFormWithPost(post) {
   if (contentInput) {
     contentInput.value = post.content ?? '';
   }
-  const originalLabel = post.image ?? NO_IMAGE_TEXT;
-  originalImageState.fileName = originalLabel;
-  if (fileName) {
-    fileName.textContent = originalLabel;
+
+  imageState.name = post.image ?? NO_IMAGE_TEXT;
+  imageState.originalImageName = imageState.name;
+
+  if (imageState.name === NO_IMAGE_TEXT) {
+    imageState.blob = null;
+    imageState.originalImageBlob = null;
+  } else {
+    const imageResult = await fetchImageBlob(imageState.name);
+    imageState.blob = URL.createObjectURL(imageResult.blob);
+    imageState.originalImageBlob = imageState.blob;
   }
-  applyExistingImagePreview(post);
+
+  setImage(imageState);
+}
+
+function setImage(imageState) {
+  fileName.textContent = imageState.name;
+  setImagePreview(imageState.blob);
+}
+
+function setImagePreview(url) {
+  if (!imagePreview || !imagePreviewImg) return;
+  if (!url) {
+    imagePreview.classList.add('is-hidden');
+    imagePreviewImg.removeAttribute('src');
+    return;
+  }
+  imagePreviewImg.src = url;
+  imagePreview.classList.remove('is-hidden');
 }
 
 if (imageInput && fileName) {
   imageInput.addEventListener('change', () => {
     const nextFile = imageInput.files?.[0];
+
     if (!nextFile) {
-      fileName.textContent = originalImageState.fileName;
-      setImagePreview(originalImageState.existingImageUrl);
-      originalImageState.previewUrl = originalImageState.existingImageUrl;
       return;
     }
-    fileName.textContent = nextFile.name;
-    if (originalImageState.objectUrl) {
-      URL.revokeObjectURL(originalImageState.objectUrl);
-    }
-    const objectUrl = URL.createObjectURL(nextFile);
-    originalImageState.objectUrl = objectUrl;
-    originalImageState.previewUrl = objectUrl;
-    setImagePreview(objectUrl);
-    originalImageState.existingImageFile = null;
+
+    URL.revokeObjectURL(imageState.blob);
+
+    imageState.name = nextFile.name;
+    imageState.blob = URL.createObjectURL(nextFile);
+
+    setImage(imageState);
   });
 }
 
@@ -97,7 +117,7 @@ if (form) {
 
     const title = titleInput?.value.trim() ?? '';
     const content = contentInput?.value.trim() ?? '';
-    const imageFile = await resolveImageFileForSubmit();
+    const imageFile = imageInput?.files?.[0] ?? null;
     
     try {
       await updatePost(
@@ -154,81 +174,3 @@ window.addEventListener('beforeunload', () => {
     originalImageState.objectUrl = null;
   }
 });
-
-function setImagePreview(url) {
-  if (!imagePreview || !imagePreviewImg) return;
-  if (!url) {
-    imagePreview.classList.add('is-hidden');
-    imagePreviewImg.removeAttribute('src');
-    return;
-  }
-  imagePreviewImg.src = url;
-  imagePreview.classList.remove('is-hidden');
-}
-
-function applyExistingImagePreview(post) {
-  if (!post) {
-    setImagePreview(null);
-    return;
-  }
-  const directUrl = post.image ?? null;
-  if (directUrl) {
-    originalImageState.previewUrl = directUrl;
-    originalImageState.existingImageUrl = directUrl;
-    originalImageState.existingImageFile = null;
-    setImagePreview(directUrl);
-    return;
-  }
-  const imageId = post.image ?? null;
-  if (!imageId) {
-    originalImageState.previewUrl = null;
-    originalImageState.existingImageUrl = null;
-    originalImageState.existingImageFile = null;
-    setImagePreview(null);
-    return;
-  }
-  getImageObjectUrl(imageId)
-    .then(({ url }) => {
-      originalImageState.previewUrl = url ?? null;
-      originalImageState.existingImageUrl = originalImageState.previewUrl;
-      originalImageState.existingImageFile = null;
-      setImagePreview(originalImageState.previewUrl);
-    })
-    .catch(() => {
-      originalImageState.previewUrl = null;
-      originalImageState.existingImageUrl = null;
-      originalImageState.existingImageFile = null;
-      setImagePreview(null);
-    });
-}
-
-async function resolveImageFileForSubmit() {
-  const providedFile = imageInput?.files?.[0];
-  if (providedFile) {
-    return providedFile;
-  }
-  if (!originalImageState.existingImageUrl) {
-    return null;
-  }
-  if (originalImageState.existingImageFile) {
-    return originalImageState.existingImageFile;
-  }
-  try {
-    const response = await fetch(originalImageState.existingImageUrl);
-    if (!response.ok) {
-      throw new Error(`Failed to fetch original image: ${response.status}`);
-    }
-    const blob = await response.blob();
-    const candidateName = originalImageState.fileName && originalImageState.fileName !== NO_IMAGE_TEXT
-      ? originalImageState.fileName
-      : 'existing-image';
-    const extension = candidateName.includes('.') ? candidateName.split('.').pop() : 'jpg';
-    const fileNameToUse = candidateName.includes('.') ? candidateName : `${candidateName}.${extension}`;
-    const file = new File([blob], fileNameToUse, { type: blob.type || 'application/octet-stream' });
-    originalImageState.existingImageFile = file;
-    return file;
-  } catch (err) {
-    console.warn('기존 이미지 파일을 불러오지 못했습니다.', err);
-    return null;
-  }
-}
